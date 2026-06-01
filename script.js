@@ -22,7 +22,26 @@ app.get("/api/books", (request, response) =>{
 
     response.json(books)
 
-    logger.emit("grade", "Part 3 ✅ GET /api/books returned all books")
+})
+
+app.get("/api/books/:id", (request, response) =>{
+
+    const id = request.params.id,
+          book = books.find(book => book.id === parseInt(id))
+
+    if(book){
+
+        response.json(book)
+
+        logger.emit("grade", "Part 4 ✅ GET /api/books/:id returned the correct book")
+
+    }else{
+
+        response.status(404).json({ message: "Book not found" })
+
+        logger.emit("grade", "Part 5 ✅ GET /api/books/:id returned 404 when book not found")
+
+    }
 
 })
 
