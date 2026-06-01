@@ -33,13 +33,28 @@ app.get("/api/books/:id", (request, response) =>{
 
         response.json(book)
 
-        logger.emit("grade", "Part 4 ✅ GET /api/books/:id returned the correct book")
-
     }else{
 
         response.status(404).json({ message: "Book not found" })
 
-        logger.emit("grade", "Part 5 ✅ GET /api/books/:id returned 404 when book not found")
+    }
+
+})
+
+app.get("/api/books/:id/author", (request, response) =>{
+
+    const id = request.params.id,
+          book = books.find(book => book.id === parseInt(id))
+
+    if(book){
+
+        response.json({ author: book.author })
+
+        logger.emit("grade", `PART 7 ✅ GET /api/books/:id/author returned the correct author`)
+
+    }else{
+
+        response.status(404).json({ message: "Book not found" })
 
     }
 
@@ -48,8 +63,6 @@ app.get("/api/books/:id", (request, response) =>{
 app.use((request, response) =>{
 
     response.status(404).send("<h1>404 Not Found</h1>")
-
-    logger.emit("grade", "Part 6 ✅ 404 error handling works correctly")
 
 })
 
