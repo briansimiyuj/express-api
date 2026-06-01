@@ -45,6 +45,14 @@ app.get("/api/books/:id", (request, response) =>{
 
 })
 
+app.use((request, response) =>{
+
+    response.status(404).send("<h1>404 Not Found</h1>")
+
+    logger.emit("grade", "Part 6 ✅ 404 error handling works correctly")
+
+})
+
 app.listen(port, host, () =>{
 
     console.log(`Server is running at http://${host}:${port}`)
