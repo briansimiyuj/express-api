@@ -1,5 +1,6 @@
 import express from "express"
 import logger from "./modules/logger.js"
+import { books } from "./assets/books.ts"
 
 const app = express(),
     port = 3000,
@@ -9,15 +10,19 @@ app.get("/", (request, response) =>{
 
     response.send("<h1>Welcome to the Express API</h1>")
 
-    logger.emit("grade", "Part 2 ✅ GET / route working")
-
 })
 
 app.get("/about", (request, response) =>{
 
     response.send("<h1>This API is created using Express</h1>")
 
-    logger.emit("grade", "Part 2 ✅ GET /about route working")
+})
+
+app.get("/api/books", (request, response) =>{
+
+    response.json(books)
+
+    logger.emit("grade", "Part 3 ✅ GET /api/books returned all books")
 
 })
 
