@@ -6,6 +6,16 @@ const app = express(),
     port = 3000,
     host = "127.0.0.1"
 
+app.use((request, response, next) =>{
+
+    logger.emit("log", `Received ${request.method} request for ${request.url}`)
+
+    next()
+
+    logger.emit("grade", "PART 8 ✅ Middleware logging working")
+
+})
+
 app.get("/", (request, response) =>{
 
     response.send("<h1>Welcome to the Express API</h1>")
