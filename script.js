@@ -12,8 +12,6 @@ app.use((request, response, next) =>{
 
     next()
 
-    logger.emit("grade", "PART 8 ✅ Middleware logging working")
-
 })
 
 app.get("/", (request, response) =>{
@@ -28,6 +26,31 @@ app.get("/about", (request, response) =>{
 
 })
 
+app.get("/api/books/search", (request, response) =>{
+
+    const title = request.query.title
+
+    if(!title){
+
+        return response.status(400).json({ message: "Title query parameter is required" })
+
+    }
+
+    const book = books.find(book => book.title.toLowerCase() === title.toLowerCase())
+
+    if(book){
+
+        response.json(book)
+
+        logger.emit("grade", "BONUS ✅ GET /api/books/search?title=:title returned the correct book")
+
+    }else{
+
+        response.status(404).json({ message: "Book not found" })
+
+    }
+
+})
 app.get("/api/books", (request, response) =>{
 
     response.json(books)
@@ -69,6 +92,7 @@ app.get("/api/books/:id/author", (request, response) =>{
     }
 
 })
+
 
 app.use((request, response) =>{
 
